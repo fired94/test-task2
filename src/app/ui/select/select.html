@@ -1,0 +1,62 @@
+<!-- Trigger -->
+<div
+  #trigger
+  class="relative w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-left focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50 transition-colors duration-200"
+  [class.border-blue-500]="isOpen"
+  [class.ring-1]="isOpen"
+  [class.ring-blue-500]="isOpen"
+  (click)="toggle()"
+  [attr.disabled]="disabled"
+>
+  <span class="block truncate" [class.text-gray-500]="!selectedOption" [class.text-gray-900]="selectedOption"> {{ displayValue }} </span>
+
+  <!-- Arrow Icon -->
+  <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+    <svg
+      class="h-5 w-5 text-gray-400 transition-transform duration-200"
+      [class.rotate-180]="isOpen"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+        clip-rule="evenodd"
+      />
+    </svg>
+  </span>
+</div>
+
+<!-- Options Overlay Template -->
+<ng-template #optionsTemplate>
+  <div
+    class="z-50 max-h-60 w-full overflow-auto rounded-lg bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
+  >
+    @for (option of options; track $index) {
+    <div
+      class="relative cursor-pointer select-none py-2 pl-3 pr-9 transition-colors hover:bg-blue-50"
+      [class.bg-blue-100]="option.value === value"
+      [class.text-blue-900]="option.value === value"
+      [class.text-gray-900]="option.value !== value"
+      [class.cursor-not-allowed]="option.disabled"
+      [class.opacity-50]="option.disabled"
+      (click)="selectOption(option)"
+    >
+      <span class="block truncate font-normal"> {{ option.label }} </span>
+
+      @if(option.value === value) {
+      <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-blue-600">
+        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+          <path
+            fill-rule="evenodd"
+            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </span>
+      }
+    </div>
+    }
+  </div>
+</ng-template>

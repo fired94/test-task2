@@ -1,0 +1,5 @@
+<app-layout>
+  <app-add-project-btn ngProjectAs="add-button" />
+  <app-filter ngProjectAs="filter" />
+  <app-grid ngProjectAs="grid" [projects]="store.filteredProjects()" />
+</app-layout>

@@ -1,0 +1,23 @@
+<form [formGroup]="form">
+  <div class="mb-6 space-y-4 sm:flex sm:items-center sm:justify-between sm:space-y-0 sm:space-x-4">
+    <!-- Search -->
+    <div class="flex-1 max-w-md">
+      <app-input formControlName="search" placeholder="Search projects..." />
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap gap-3">
+      <app-input formControlName="owners" placeholder="Search owners..." />
+
+      <app-select formControlName="statuses" [options]="statuses" />
+
+      <!-- Clear Button -->
+      <button
+        (click)="clearFilters()"
+        class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        Clear
+      </button>
+    </div>
+  </div>
+</form>

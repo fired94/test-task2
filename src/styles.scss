@@ -1,0 +1,7 @@
+@use 'src/tailwind.css';
+@use '@angular/cdk' as cdk;
+
+@import '@angular/cdk/overlay-prebuilt.css';
+
+
+@include cdk.overlay();
